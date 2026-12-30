@@ -1,4 +1,8 @@
+![authzdrift: REST refuses, MCP answers anyway](assets/banner.png)
+
 # authzdrift
+
+[![CI](https://github.com/hiiamyash/authzdrift/actions/workflows/ci.yml/badge.svg)](https://github.com/hiiamyash/authzdrift/actions/workflows/ci.yml)
 
 **Finds data that an app's MCP tools hand to a user whom its own REST API refuses.**
 
@@ -9,11 +13,7 @@ database directly, and a check gets left out.
 authzdrift signs in as several users, asks both doors for the same objects, and reports where the
 answers disagree. The REST API is the oracle, so **you do not write an access policy**.
 
-```
-alice ──► GET /api/documents/doc-a1        200  {title, body}      reference
-bob   ──► GET /api/documents/doc-a1        404                     REST refuses
-bob   ──► get_document("doc-a1")           {title, body}           MCP does not: finding
-```
+![Alice reads her document over REST. REST refuses Bob the same document with a 404, but the MCP tool get_document returns its title and body to Bob. That is a finding.](assets/how-it-works.png)
 
 ## Try it
 
@@ -25,13 +25,7 @@ authzdrift demo            # finds 5 planted bugs
 authzdrift demo --secure   # the same app, fixed: finds none
 ```
 
-```
-[HIGH] MCP returns an object that REST refuses  (confirmed, CWE-639, id 5eed089a5c38)
-  tool       get_document({"document_id": "doc-a1"})
-  REST       GET /api/documents/doc-a1
-  evidence   REST answered bob with 404. MCP returned body, owner, title, which REST showed only to alice.
-  affected   alice, bob (3 case(s))
-```
+![Output of authzdrift demo, showing three of the five confirmed findings: an admin function open to everyone, a document returned to the wrong user, and a leaked salary field.](assets/demo.png)
 
 ## Scan your app
 

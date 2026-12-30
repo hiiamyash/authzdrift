@@ -28,6 +28,9 @@ authzdrift = "authzdrift.cli:main"
 [tool.hatch.build.targets.wheel]
 packages = ["src/authzdrift"]
 
+[tool.hatch.build.targets.sdist]
+exclude = ["/assets"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
