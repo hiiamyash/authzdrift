@@ -1,0 +1,48 @@
+# Only scan systems you own or are authorised to test.
+rest:
+  base_url: https://staging.example.com
+  openapi: /openapi.json          # path on base_url, full URL, or local file
+  # No OpenAPI document? List the GET operations instead:
+  # operations:
+  #   - GET /api/documents
+  #   - GET /api/documents/{id}
+
+mcp:
+  url: https://staging.example.com/mcp
+  # Or a local stdio server, started once per identity:
+  # command: python
+  # args: [server.py]
+
+# At least two ordinary users who own different data. An admin helps too: what only the
+# admin sees over REST is how function and field findings get confirmed.
+identities:
+  - name: alice
+    headers: {Authorization: "Bearer ${ALICE_TOKEN}"}
+  - name: bob
+    # Use these when the two interfaces take different credentials.
+    rest_headers: {Cookie: "session=${BOB_SESSION}"}
+    mcp_headers: {Authorization: "Bearer ${BOB_MCP_TOKEN}"}
+    # env: {API_TOKEN: "${BOB_TOKEN}"}      # for a stdio server
+  - name: admin
+    headers: {Authorization: "Bearer ${ADMIN_TOKEN}"}
+
+# Everything below is optional.
+
+# Correct or add pairs that `authzdrift plan` gets wrong or misses.
+mappings:
+  - tool: fetch_file
+    operation: GET /api/documents/{id}
+    args: {file_key: id}          # tool argument: path parameter
+    fixed: {format: json}         # constant tool arguments
+  - tool: get_report              # never call this tool
+    operation: null
+
+# Objects to test when no list endpoint reveals them.
+seeds:
+  GET /api/documents/{id}:
+    - {id: doc-123}
+
+limits:
+  rate: 20                        # requests per second, both interfaces together
+  timeout: 20
+  max_objects: 10                 # per list, per identity
