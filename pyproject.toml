@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "authzdrift"
-version = "0.1.0"
+version = "0.1.1"
 description = "Finds authorization drift: data an app's MCP tools hand to a user that its own REST API refuses."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -21,6 +21,11 @@ dependencies = ["mcp>=2.4,<3", "httpx2>=2", "PyYAML>=6", "starlette", "uvicorn"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "pytest-xdist>=3", "ruff>=0.6", "mypy>=1.10", "types-PyYAML", "build"]
+
+[project.urls]
+Homepage = "https://github.com/hiiamyash/authzdrift"
+Issues = "https://github.com/hiiamyash/authzdrift/issues"
+Releases = "https://github.com/hiiamyash/authzdrift/releases"
 
 [project.scripts]
 authzdrift = "authzdrift.cli:main"

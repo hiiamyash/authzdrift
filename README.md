@@ -1,4 +1,4 @@
-![authzdrift: REST refuses, MCP answers anyway](assets/banner.png)
+![authzdrift: REST refuses, MCP answers anyway](https://raw.githubusercontent.com/hiiamyash/authzdrift/main/assets/banner.png)
 
 # authzdrift
 
@@ -13,19 +13,19 @@ database directly, and a check gets left out.
 authzdrift signs in as several users, asks both doors for the same objects, and reports where the
 answers disagree. The REST API is the oracle, so **you do not write an access policy**.
 
-![Alice reads her document over REST. REST refuses Bob the same document with a 404, but the MCP tool get_document returns its title and body to Bob. That is a finding.](assets/how-it-works.png)
+![Alice reads her document over REST. REST refuses Bob the same document with a 404, but the MCP tool get_document returns its title and body to Bob. That is a finding.](https://raw.githubusercontent.com/hiiamyash/authzdrift/main/assets/how-it-works.png)
 
 ## Try it
 
-Python 3.11 or later. From a checkout of this repository, the demo scans a deliberately vulnerable app on localhost.
+Python 3.11 or later. The demo scans a deliberately vulnerable app on localhost.
 
 ```bash
-pip install .
+pip install authzdrift
 authzdrift demo            # finds 5 planted bugs
 authzdrift demo --secure   # the same app, fixed: finds none
 ```
 
-![Output of authzdrift demo, showing three of the five confirmed findings: an admin function open to everyone, a document returned to the wrong user, and a leaked salary field.](assets/demo.png)
+![Output of authzdrift demo, showing three of the five confirmed findings: an admin function open to everyone, a document returned to the wrong user, and a leaked salary field.](https://raw.githubusercontent.com/hiiamyash/authzdrift/main/assets/demo.png)
 
 ## Scan your app
 
@@ -52,7 +52,7 @@ authzdrift replay authzdrift.yaml report.json         # after a fix: reproduced 
 
 Use at least two ordinary users who own different data. Adding an admin lets the scanner confirm
 function-level and field-level findings.
-[examples/authzdrift.yaml](examples/authzdrift.yaml) shows every option, including apps without an
+[examples/authzdrift.yaml](https://github.com/hiiamyash/authzdrift/blob/main/examples/authzdrift.yaml) shows every option, including apps without an
 OpenAPI document, stdio servers, and separate credentials for each door.
 
 | Exit code | Meaning |
@@ -142,4 +142,4 @@ pip install -e '.[dev]'
 pytest -n auto && ruff check . && mypy
 ```
 
-MIT licensed. To report a vulnerability in authzdrift itself, see [SECURITY.md](SECURITY.md).
+MIT licensed. To report a vulnerability in authzdrift itself, see [SECURITY.md](https://github.com/hiiamyash/authzdrift/blob/main/SECURITY.md).
